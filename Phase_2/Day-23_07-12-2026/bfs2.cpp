@@ -33,21 +33,24 @@ void solve()
     while (!q.empty())
     {
         steps++;
-        auto [r, c] = q.front();
-        q.pop();
-        for (int i = 0; i < 8; i++)
-        {
-            int ar = r + diff[i][0];
-            int ac = c + diff[i][1];
-            if (ar >= 0 && ar < R && ac >= 0 && ac < C && grid[ar][ac] != '1')
+        int qsize = q.size();
+        for (int ctr = 1; ctr <= qsize; ctr++) {
+            auto [r, c] = q.front();
+            q.pop();
+            for (int i = 0; i < 8; i++)
             {
-                if (grid[ar][ac] == 'C')
+                int ar = r + diff[i][0];
+                int ac = c + diff[i][1];
+                if (ar >= 0 && ar < R && ac >= 0 && ac < C && grid[ar][ac] != '1')
                 {
-                    cout << steps + 1 << endl;
-                    return;
+                    if (grid[ar][ac] == 'C')
+                    {
+                        cout << steps + 1 << endl;
+                        return;
+                    }
+                    grid[ar][ac] = '1';
+                    q.push(make_pair(ar, ac));
                 }
-                grid[ar][ac] = '1';
-                q.push(make_pair(ar, ac));
             }
         }
     }

@@ -12,10 +12,11 @@ void solve()
 {
     int N;
     cin >> N;
-    vector<pair<int, ll>> M(N);
+    vector<pair<ll, ll>> M(N);
     for (int i = 0; i < N; i++)
     {
-        int L, P;
+        ll L;
+        ll P;
         cin >> L >> P;
         M[i] = make_pair(L, P);
     }
@@ -25,7 +26,7 @@ void solve()
     int mx = 1;
     for (int i = 0; i < N - 1; i++)
     {
-        int cml = M[i].first;
+        ll cml = M[i].first;
         if (cml > mx)
             continue;
         for (int l = mx; l >= cml; l--)
@@ -33,11 +34,6 @@ void solve()
             ll cur = dp[l] + M[i].second;
             dp[l + 1] = min(dp[l + 1], cur);
         }
-        // for (int i = 0; i < N; i++)
-        // {
-        //     cout << dp[i + 1] << " ";
-        // }
-        // cout << endl;
         mx++;
     }
     int need = M[N - 1].first;
