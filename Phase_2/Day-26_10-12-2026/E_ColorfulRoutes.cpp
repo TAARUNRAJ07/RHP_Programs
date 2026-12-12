@@ -34,7 +34,7 @@ void solve()
         steps++;
         int qsize = q.size();
 
-        vector<int> nv;
+        // vector<int> nv;
         for (int c = 1; c <= qsize; c++)
         {
             auto [city, color] = q.front();
@@ -44,6 +44,7 @@ void solve()
                 cout << steps << endl;
                 return;
             }
+            vector<int> nv;
             for (int r : m[city])
             {
                 if (roads[r].clr != color)
@@ -55,6 +56,7 @@ void solve()
                     nv.push_back(r);
                 }
             }
+            m[city] = nv;
         }
     }
     cout << -1 << endl;

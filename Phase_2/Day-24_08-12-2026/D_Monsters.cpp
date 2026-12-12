@@ -21,7 +21,7 @@ void solve()
         M[i] = make_pair(L, P);
     }
 
-    vector<ll> dp(6000, INF);
+    vector<ll> dp(6001, INF);
     dp[0] = dp[1] = 0;
     int mx = 1;
     for (int i = 0; i < N - 1; i++)
@@ -36,11 +36,11 @@ void solve()
         }
         mx++;
     }
-    int need = M[N - 1].first;
+    ll need = M[N - 1].first;
 
     if (mx >= need)
     {
-        cout << dp[need] + M[N - 1].second << endl;
+        cout << dp[(int)need] + M[N - 1].second << endl;
     }
     else
     {
