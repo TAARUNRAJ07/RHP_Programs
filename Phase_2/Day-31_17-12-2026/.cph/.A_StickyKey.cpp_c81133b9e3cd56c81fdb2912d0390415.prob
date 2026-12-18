@@ -1,0 +1,1 @@
+{"name":"Local: A_StickyKey","url":"d:\\RMKEC\\Year_III\\RHP\\Phase_2\\Day-31_17-12-2026\\A_StickyKey.cpp","tests":[{"id":1797506429067,"input":"3\n3\nabbc\n3\naaaa\n4\naabbb","output":"1\n1\n2"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\RMKEC\\Year_III\\RHP\\Phase_2\\Day-31_17-12-2026\\A_StickyKey.cpp","group":"local","local":true}
